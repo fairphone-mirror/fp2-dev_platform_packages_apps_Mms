@@ -1829,11 +1829,11 @@ public class MessageUtils {
                 @Override
                 public View getView(int position, View convertView, ViewGroup parent) {
                     View v = super.getView(position, convertView, parent);
-                    try {
                         URLSpan span = getItem(position);
                         String url = span.getURL();
                         Uri uri = Uri.parse(url);
                         TextView tv = (TextView) v;
+                    try {
                         Drawable d = context.getPackageManager().getActivityIcon(
                                 new Intent(Intent.ACTION_VIEW, uri));
                         if (d != null) {
@@ -1853,6 +1853,14 @@ public class MessageUtils {
                     } catch (android.content.pm.PackageManager.NameNotFoundException ex) {
                         // it's ok if we're unable to set the drawable for this view - the user
                         // can still use it.
+                        String tmpUrl = null;
+                        if (url != null) {
+                            if (url.startsWith(MAIL_TO_PREFIX)) {
+                                url = url.substring(MAIL_TO_PREFIX.length());
+                            }
+                            tmpUrl = url.replaceAll("tel:", "");
+                        }
+                        tv.setText(tmpUrl);
                     }
                     return v;
                 }
@@ -2094,9 +2102,16 @@ public class MessageUtils {
             public void onClick(DialogInterface dialog, int which) {
                 switch (which) {
                     case DIALOG_ITEM_EMAIL_TO:
-                        context.startActivity(new Intent(Intent.ACTION_VIEW, Uri
-                                .parse(MAIL_TO_PREFIX + address))
-                                .setFlags(Intent.FLAG_ACTIVITY_CLEAR_WHEN_TASK_RESET));
+                        try {
+                            context.startActivity(new Intent(Intent.ACTION_VIEW, Uri
+                                    .parse(MAIL_TO_PREFIX + address))
+                                    .setFlags(Intent.FLAG_ACTIVITY_CLEAR_WHEN_TASK_RESET));
+                        } catch (Exception e) {
+                            //happened when default Email application has not configured
+                            e.printStackTrace();
+                            Toast.makeText(context, context.getString(R.string.email_uninitialized),
+                                Toast.LENGTH_LONG).show();
+                            }
                         break;
                     case DIALOG_ITEM_EMAIL_ADD_CONTACTS:
                         context.startActivity(ConversationList.createAddContactIntent(address));

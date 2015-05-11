@@ -919,4 +919,5 @@
     <string name="sim_capacity_title">SIM Capacity</string>
     <string name="sim_capacity_used">Used:  </string>
     <string name="sim_capacity">Capacity:  </string>
+    <string name="email_uninitialized">Email Application not exists or not configed yet!</string>
 </resources>
