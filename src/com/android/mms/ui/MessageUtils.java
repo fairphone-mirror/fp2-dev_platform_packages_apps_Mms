@@ -2109,9 +2109,14 @@ public class MessageUtils {
                         } catch (Exception e) {
                             //happened when default Email application has not configured
                             e.printStackTrace();
-                            Toast.makeText(context, context.getString(R.string.email_uninitialized),
-                                Toast.LENGTH_LONG).show();
+                            try {
+                                Intent i = new Intent();
+                                i.setClassName("com.android.email", "com.android.email.activity.Welcome");
+                                context.startActivity(i);
+                            } catch (Exception ex) {
+                                ex.printStackTrace();
                             }
+                        }
                         break;
                     case DIALOG_ITEM_EMAIL_ADD_CONTACTS:
                         context.startActivity(ConversationList.createAddContactIntent(address));
