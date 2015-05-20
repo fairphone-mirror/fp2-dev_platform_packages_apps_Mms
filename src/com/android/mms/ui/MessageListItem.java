@@ -290,6 +290,9 @@ public class MessageListItem extends LinearLayout implements
 
     private void updateAvatarView(String addr, boolean isSelf) {
         Drawable avatarDrawable;
+        if (addr != null && addr.equals("Me")) {
+            isSelf = true;
+        }
         if (isSelf || !TextUtils.isEmpty(addr)) {
             Contact contact = isSelf ? Contact.getMe(false) : Contact.get(addr, false);
             avatarDrawable = contact.getAvatar(mContext, sDefaultContactImage);
@@ -331,7 +334,7 @@ public class MessageListItem extends LinearLayout implements
         if (!sameItem || haveLoadedPdu) {
             boolean isSelf = Sms.isOutgoingFolder(mMessageItem.mBoxId);
             String addr = isSelf ? null : mMessageItem.mAddress;
-            updateAvatarView(addr, isSelf);
+            updateAvatarView(mMessageItem.mAddress, false);
         }
 
         // Add SIM sms address above body.
