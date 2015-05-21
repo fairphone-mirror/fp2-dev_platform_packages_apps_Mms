@@ -340,7 +340,7 @@ public class ConversationList extends ListActivity implements DraftCache.OnDraft
                         @Override
                         public void run() {
                             SharedPreferences.Editor editor = mPrefs.edit();
-                            editor.putBoolean(MessagingPreferenceActivity.AUTO_DELETE, true);
+                            editor.putBoolean(MessagingPreferenceActivity.AUTO_DELETE, false);
                             editor.apply();
                         }
                     });
