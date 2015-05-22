@@ -3965,7 +3965,7 @@ public class ComposeMessageActivity extends Activity
                         // or the editText view is visible before leaving it.
                         drawTopPanel(isSubjectEditorVisible());
                         updateMmsSizeIndicator();
-                        drawTopPanel(false);
+                        //drawTopPanel(false);
                         drawBottomPanel();
                         updateSendButtonState();
                     }
