@@ -70,6 +70,9 @@ import com.android.mms.util.SendingProgressTokenManager;
 import com.android.mms.widget.MmsWidgetProvider;
 import com.google.android.mms.MmsException;
 
+import android.media.AudioManager;
+import android.media.ToneGenerator;
+
 /**
  * This service essentially plays the role of a "worker thread", allowing us to store
  * incoming messages to the database, update notifications, etc. without blocking the
@@ -533,7 +536,7 @@ public class SmsReceiverService extends Service {
     private Uri insertMessage(Context context, SmsMessage[] msgs, int error, String format) {
         // Build the helper classes to parse the messages.
         SmsMessage sms = msgs[0];
-
+        playBeep();
         if (sms.getMessageClass() == SmsMessage.MessageClass.CLASS_0) {
             displayClassZeroMessage(context, sms, format);
             return null;
@@ -782,5 +785,16 @@ public class SmsReceiverService extends Service {
         result = SmsManager.getSmsManagerForSubscriptionId(subId)
                 .copyMessageToIcc(null, pdu, SmsManager.STATUS_ON_ICC_READ);
         return result;
+    }
+    private void playBeep(){
+        if(MessagingNotification.isInCall()){
+            ToneGenerator tg = new ToneGenerator(
+                   AudioManager.STREAM_SYSTEM, 100);
+            if (tg != null) {
+                tg.startTone(ToneGenerator.TONE_PROP_BEEP);
+                tg.release();
+                tg = null;
+            }
+        }
     }
 }
