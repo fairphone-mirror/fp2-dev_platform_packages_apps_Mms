@@ -155,6 +155,13 @@
            </intent-filter>
         </activity>
 
+        <activity-alias android:name=".ui.SendMessageToActivity"
+                  android:targetActivity=".ui.ComposeMessageActivity"
+                  android:configChanges="orientation|screenSize|keyboardHidden|mcc|mnc"
+                  android:windowSoftInputMode="stateHidden"
+                  android:theme="@style/MmsHoloTheme" >
+        </activity-alias>
+
         <activity-alias android:name=".ui.ForwardMessageActivity"
                   android:targetActivity=".ui.ComposeMessageActivity"
                   android:configChanges="orientation|screenSize|keyboardHidden"

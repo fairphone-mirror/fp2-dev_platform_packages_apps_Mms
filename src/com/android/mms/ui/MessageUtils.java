@@ -62,6 +62,7 @@ import android.provider.ContactsContract.CommonDataKinds.Phone;
 import android.provider.ContactsContract.CommonDataKinds.StructuredName;
 import android.provider.ContactsContract.Contacts;
 import android.provider.ContactsContract.Data;
+import android.provider.Browser;
 import android.provider.MediaStore;
 import android.provider.Settings;
 import android.provider.Telephony.Mms;
@@ -89,7 +90,6 @@ import com.android.internal.telephony.cdma.sms.BearerData;
 import com.android.internal.telephony.cdma.sms.CdmaSmsAddress;
 import com.android.internal.telephony.cdma.sms.SmsEnvelope;
 import com.android.internal.telephony.cdma.sms.UserData;
-
 import com.android.mms.LogTag;
 import com.android.mms.MmsApp;
 import com.android.mms.MmsConfig;
@@ -2147,6 +2147,8 @@ public class MessageUtils {
                     case DIALOG_ITEM_SMS:
                         Intent smsIntent = new Intent(Intent.ACTION_SENDTO,
                                 Uri.parse("smsto:" + extractNumber));
+                        smsIntent.putExtra(Browser.EXTRA_APPLICATION_ID, localContext.getPackageName());
+                        smsIntent.setClassName(localContext, "com.android.mms.ui.SendMessageToActivity");
                         localContext.startActivity(smsIntent);
                         break;
                     case DIALOG_ITEM_ADD_CONTACTS:
