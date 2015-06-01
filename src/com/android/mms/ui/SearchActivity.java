@@ -64,6 +64,8 @@ public class SearchActivity extends ListActivity
     // Track which TextView's show which Contact objects so that we can update
     // appropriately when the Contact gets fully loaded.
     private HashMap<Contact, TextView> mContactMap = new HashMap<Contact, TextView>();
+    private CursorAdapter mCursorAdapter = null;
+    private static final int REQUEST_CODE_UPDATE_LIST  = 1;
 
 
     /*
@@ -308,8 +310,10 @@ public class SearchActivity extends ListActivity
                 // Note that we're telling the CursorAdapter not to do auto-requeries. If we
                 // want to dynamically respond to changes in the search results,
                 // we'll have have to add a setOnDataSetChangedListener().
-                setListAdapter(new CursorAdapter(SearchActivity.this,
-                        c, false /* no auto-requery */) {
+//                setListAdapter(new CursorAdapter(SearchActivity.this,
+//                        c, false /* no auto-requery */) {
+                mCursorAdapter = new CursorAdapter(SearchActivity.this,
+                          c, true /* no auto-requery */) {
                     @Override
                     public void bindView(View view, Context context, Cursor cursor) {
                         final TextView title = (TextView)(view.findViewById(R.id.title));
@@ -336,7 +340,8 @@ public class SearchActivity extends ListActivity
                                 onClickIntent.putExtra("thread_id", threadId);
                                 onClickIntent.putExtra("highlight", searchString);
                                 onClickIntent.putExtra("select_id", rowid);
-                                startActivity(onClickIntent);
+                                //startActivity(onClickIntent);
+                                SearchActivity.this.startActivityForResult(onClickIntent,REQUEST_CODE_UPDATE_LIST);
                             }
                         });
                     }
@@ -348,7 +353,9 @@ public class SearchActivity extends ListActivity
                         return v;
                     }
 
-                });
+//                });
+                };
+                setListAdapter(mCursorAdapter);
 
                 // ListView seems to want to reject the setFocusable until such time
                 // as the list is not empty.  Set it here and request focus.  Without
@@ -380,6 +387,15 @@ public class SearchActivity extends ListActivity
         ActionBar actionBar = getActionBar();
         actionBar.setDisplayHomeAsUpEnabled(true);
     }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+    // TODO Auto-generated method stub
+        super.onActivityResult(requestCode, resultCode, data);
+           if (requestCode == REQUEST_CODE_UPDATE_LIST && resultCode == RESULT_OK) {
+               mCursorAdapter.notifyDataSetChanged();
+         }
+     }
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
