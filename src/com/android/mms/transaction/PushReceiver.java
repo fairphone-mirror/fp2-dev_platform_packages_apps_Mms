@@ -52,6 +52,14 @@ import com.google.android.mms.pdu.PduParser;
 import com.google.android.mms.pdu.PduPersister;
 import com.google.android.mms.pdu.ReadOrigInd;
 
+import android.database.sqlite.SQLiteException;
+import android.os.Looper;
+import android.telephony.PhoneNumberUtils;
+import android.widget.Toast;
+import com.android.mms.R;
+
+import com.android.mms.data.Contact;
+
 /**
  * Receives Intent.WAP_PUSH_RECEIVED_ACTION intents and starts the
  * TransactionService by passing the push-data to it.
@@ -60,7 +68,50 @@ public class PushReceiver extends BroadcastReceiver {
     private static final String TAG = LogTag.TAG;
     private static final boolean DEBUG = false;
     private static final boolean LOCAL_LOGV = false;
+    private Context mContext;
+    private static final String[] MMS_REPORT_STATUS_PROJECTION = new String[] {
+        Mms.Addr.ADDRESS,       //0
+        "delivery_status",      //1
+    };
+    private static final int COLUMN_RECIPIENT           = 0;
+    private static final int COLUMN_DELIVERY_REPORT     = 1;
+    private static final int COLUMN_DELIVERY_STATUS     = 1;
 
+    private static long findMessageId(Context context, GenericPdu pdu,int type) {
+        String messageId;
+        if (type == MESSAGE_TYPE_DELIVERY_IND) {
+            messageId = new String(((DeliveryInd) pdu).getMessageId());
+        } else {
+            messageId = new String(((ReadOrigInd) pdu).getMessageId());
+        }
+        StringBuilder sb = new StringBuilder('(');
+        sb.append(Mms.MESSAGE_ID);
+        sb.append('=');
+        sb.append(DatabaseUtils.sqlEscapeString(messageId));
+        sb.append(" AND ");
+        sb.append(Mms.MESSAGE_TYPE);
+        sb.append('=');
+        sb.append(PduHeaders.MESSAGE_TYPE_SEND_REQ);
+        // TODO ContentResolver.query() appends closing ')' to the selection argument
+        // sb.append(')');
+
+        Cursor cursor = SqliteWrapper.query(context, context.getContentResolver(),
+                            Mms.CONTENT_URI, new String[] { Mms._ID },
+                            sb.toString(), null, null);
+        if (cursor != null) {
+            try {
+                if ((cursor.getCount() == 1) && cursor.moveToFirst()) {
+                    return cursor.getLong(0);
+                }
+            }catch(SQLiteException e){
+                Log.e(TAG, "Catch a SQLiteException when query :" + e);
+            }finally {
+                cursor.close();
+            }
+        }
+
+        return -1;
+    }
     private class ReceivePushTask extends AsyncTask<Intent,Void,Void> {
         private Context mContext;
         public ReceivePushTask(Context context) {
@@ -104,6 +155,72 @@ public class PushReceiver extends BroadcastReceiver {
         return ret.toString();
     }
 
+    private void getMmsReportStatus(long messageId) {
+        Uri uri = Uri.withAppendedPath(Mms.REPORT_STATUS_URI, String.valueOf(messageId));
+        Cursor c = SqliteWrapper.query(mContext, mContext.getContentResolver(), uri,
+                MMS_REPORT_STATUS_PROJECTION, null, null, null);
+
+        if (c == null) {
+            return;
+        }
+        try {
+            if (c.moveToFirst()) {
+                if(c.getCount()>1)
+                    c.moveToLast();
+                String recipient = c.getString(COLUMN_RECIPIENT);
+                recipient = (Mms.isEmailAddress(recipient)) ? Mms.extractAddrSpec(recipient)
+                        : PhoneNumberUtils.stripSeparators(recipient);
+                int status = c.getInt(COLUMN_DELIVERY_STATUS);
+                String delivery_report = mContext.getString(R.string.status_pending);
+
+                ContentValues values = new ContentValues(1);
+                switch (status) {
+                    case 0: // No delivery report received so far.
+                        delivery_report = mContext.getString(R.string.status_pending);
+                        values.put(MmsConfig.DELIVERY_R, 3);
+                        break;
+                    case PduHeaders.STATUS_FORWARDED:
+                    case PduHeaders.STATUS_RETRIEVED:
+                        delivery_report = mContext.getString(R.string.status_received);
+                        values.put(MmsConfig.DELIVERY_R, 4);
+                        break;
+                    case PduHeaders.STATUS_REJECTED:
+                        delivery_report = mContext.getString(R.string.status_rejected);
+                        values.put(MmsConfig.DELIVERY_R, 1);
+                        break;
+                    default:
+                        delivery_report = mContext.getString(R.string.status_failed);
+                        values.put(MmsConfig.DELIVERY_R, 2);
+                }
+                StringBuilder sb = new StringBuilder('(');
+                sb.append(Mms._ID);
+                sb.append('=');
+                sb.append("" + messageId);
+                SqliteWrapper.update(mContext, mContext.getContentResolver(), Mms.CONTENT_URI,
+                        values, sb.toString(), null);
+                final String report = delivery_report;
+                Contact contact = Contact.get(recipient, false);
+                final String recipient_t = contact.getNameAndNumber();
+                //final String recipient_t = recipient;
+                Thread mWorkerThread = new Thread(new Runnable() {
+                    @Override
+                    public void run() {
+                        Looper.prepare();
+                        Toast.makeText(
+                                mContext,
+                                mContext.getString(R.string.mms_delivery_toast_body, report,
+                                        recipient_t), (int) 3000).show();
+                        Looper.loop();
+                    }
+                }, "Check delivery report thread");
+                mWorkerThread.start();
+            }
+        }catch(SQLiteException e){
+            Log.e(TAG, "Catch a SQLiteException when query :" + e);
+        }finally {
+            c.close();
+        }
+    }
 
         @Override
         protected Void doInBackground(Intent... intents) {
@@ -145,6 +262,8 @@ public class PushReceiver extends BroadcastReceiver {
                         ContentValues values = new ContentValues(1);
                         values.put(Mms.THREAD_ID, threadId);
                         SqliteWrapper.update(mContext, cr, uri, values, null, null);
+                        long messageId = findMessageId(mContext, pdu,type);
+                        getMmsReportStatus(messageId);
                         break;
                     }
                     case MESSAGE_TYPE_NOTIFICATION_IND: {

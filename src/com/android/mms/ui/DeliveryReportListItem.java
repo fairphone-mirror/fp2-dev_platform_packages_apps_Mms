@@ -68,10 +68,18 @@ public class DeliveryReportListItem extends LinearLayout {
 
         // Status icon
         Context context = getContext();
-        String receivedStr = context.getString(R.string.status_received);
+        /*String receivedStr = context.getString(R.string.status_received);
         String failedStr = context.getString(R.string.status_failed);
         String pendingStr = context.getString(R.string.status_pending);
-        String rejectStr = context.getString(R.string.status_rejected);
+        String rejectStr = context.getString(R.string.status_rejected);*/
+        String receivedStr = context.getString(R.string.status_label)
+                + context.getString(R.string.status_received);
+        String failedStr = context.getString(R.string.status_label)
+                + context.getString(R.string.status_failed);
+        String pendingStr = context.getString(R.string.status_label)
+                + context.getString(R.string.status_pending);
+        String rejectStr = context.getString(R.string.status_label)
+                + context.getString(R.string.status_rejected);
 
         if (status.compareTo(receivedStr) == 0) {
             mIconView.setImageResource(R.drawable.ic_sms_mms_delivered);

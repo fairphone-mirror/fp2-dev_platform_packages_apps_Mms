@@ -552,6 +552,8 @@
     <!-- Delivery Report Toast dialog content -->
     <string name="delivery_toast_body">Message received by %s.</string>
 
+    <string name="mms_delivery_toast_body">Message %1$s by %2$s.</string>
+
     <!-- Delivery Report Notification dialog title. -->
     <string name="notification_multiple"><xliff:g id="count">%s</xliff:g> unread messages.</string>
     <!-- Delivery Report Notification dialog title. -->

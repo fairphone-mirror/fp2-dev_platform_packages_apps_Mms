@@ -758,6 +758,23 @@ public class MessageListItem extends LinearLayout implements
         } else {
             mDetailsIndicator.setVisibility(View.GONE);
         }
+        if (msgItem.isMms() && msgItem.mDeliveryStatus == MessageItem.DeliveryStatus.RECEIVED && msgItem.mDeliveryStatus != MessageItem.DeliveryStatus.NONE ) {
+            if (msgItem.mDeliveryStatus == MessageItem.DeliveryStatus.INFO) {
+                    mDeliveredIndicator.setImageResource(R.drawable.ic_sms_mms_details);
+            } else  if (msgItem.mDeliveryStatus == MessageItem.DeliveryStatus.FAILED) {
+                    mDeliveredIndicator.setImageResource(R.drawable.ic_sms_mms_not_delivered);
+            } else  if (msgItem.mDeliveryStatus == MessageItem.DeliveryStatus.PENDING) {
+                    mDeliveredIndicator.setImageResource(R.drawable.ic_sms_mms_pending);
+            } else  if (msgItem.mDeliveryStatus == MessageItem.DeliveryStatus.RECEIVED) {
+                    mDeliveredIndicator.setImageResource(R.drawable.ic_sms_mms_delivered);
+            } else {
+                    mDeliveredIndicator.setImageResource(R.drawable.ic_sms_mms_pending);
+            }
+            mDeliveredIndicator.setVisibility(View.VISIBLE);
+            mDetailsIndicator.setVisibility(View.GONE);
+        } else if (msgItem.isMms()){
+            mDeliveredIndicator.setVisibility(View.GONE);
+        }
     }
 
     @Override

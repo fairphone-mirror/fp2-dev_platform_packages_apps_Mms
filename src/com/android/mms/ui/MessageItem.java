@@ -385,6 +385,17 @@ public class MessageItem {
                         } else {
                             mDeliveryStatus = DeliveryStatus.NONE;
                         }
+                        if (report != null) {
+                            if (report.equals("1")) {
+                                mDeliveryStatus = DeliveryStatus.INFO;
+                            } else if (report.equals("2")) {
+                                mDeliveryStatus = DeliveryStatus.FAILED;
+                            } else if (report.equals("3")) {
+                                mDeliveryStatus = DeliveryStatus.PENDING;
+                            } else if (report.equals("4")) {
+                                mDeliveryStatus = DeliveryStatus.RECEIVED;
+                            }
+                        }
                     } catch (NumberFormatException nfe) {
                         Log.e(TAG, "Value for delivery report was invalid.");
                         mDeliveryStatus = DeliveryStatus.NONE;
