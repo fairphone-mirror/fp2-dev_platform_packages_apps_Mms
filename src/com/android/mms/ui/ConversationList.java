@@ -41,6 +41,7 @@ import android.database.sqlite.SqliteWrapper;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.os.Handler;
+import android.os.UserManager;
 import android.preference.PreferenceManager;
 import android.provider.ContactsContract;
 import android.provider.ContactsContract.Contacts;
@@ -82,6 +83,9 @@ import com.android.mms.util.DraftCache;
 import com.android.mms.util.Recycler;
 import com.android.mms.widget.MmsWidgetProvider;
 import com.google.android.mms.pdu.PduHeaders;
+
+import com.android.internal.telephony.SmsApplication;
+import com.android.internal.telephony.SmsApplication.SmsApplicationData;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -205,7 +209,6 @@ public class ConversationList extends ListActivity implements DraftCache.OnDraft
             mIsSmsEnabled = isSmsEnabled;
             invalidateOptionsMenu();
         }
-
         // Multi-select is used to delete conversations. It is disabled if we are not the sms app.
         ListView listView = getListView();
         if (mIsSmsEnabled) {
@@ -223,6 +226,7 @@ public class ConversationList extends ListActivity implements DraftCache.OnDraft
         }
 
         mListAdapter.setOnContentChangedListener(mContentChangedListener);
+        mComposeDisabledToast = null;
     }
 
     private void setupActionBar() {
@@ -270,6 +274,7 @@ public class ConversationList extends ListActivity implements DraftCache.OnDraft
             smsAppInfo = packageManager.getApplicationInfo(smsAppPackage, 0);
         } catch (NameNotFoundException e) {
         }
+
         final Intent smsAppIntent = packageManager.getLaunchIntentForPackage(smsAppPackage);
 
         // If we got all the info we needed
@@ -291,6 +296,20 @@ public class ConversationList extends ListActivity implements DraftCache.OnDraft
             });
         } else {
             // Otherwise the banner will be left alone and will launch settings
+            if(!isDefaultSMSAppChanged()) {
+                try {
+                    ApplicationInfo appInfo = packageManager.getApplicationInfo(getPackageName(), 0);
+                    ImageView defaultSmsAppIconImageView =
+                            (ImageView)mSmsPromoBannerView.findViewById(R.id.banner_sms_default_app_icon);
+                    defaultSmsAppIconImageView.setImageDrawable(packageManager.getApplicationIcon(getPackageName()));
+                    TextView smsPromoBannerTitle =
+                            (TextView)mSmsPromoBannerView.findViewById(R.id.banner_sms_promo_title);
+                    String message = getResources().getString(R.string.banner_sms_promo_title_application, packageManager.getApplicationLabel(appInfo));
+                    smsPromoBannerTitle.setText(message);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
             mSmsPromoBannerView.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
@@ -595,8 +614,13 @@ public class ConversationList extends ListActivity implements DraftCache.OnDraft
                 } else {
                     // Display a toast letting the user know they can not compose.
                     if (mComposeDisabledToast == null) {
-                        mComposeDisabledToast = Toast.makeText(this,
-                                R.string.compose_disabled_toast, Toast.LENGTH_SHORT);
+                        if(isDefaultSMSAppChanged()) {
+                            mComposeDisabledToast = Toast.makeText(this,
+                                    R.string.compose_disabled_toast, Toast.LENGTH_SHORT);
+                        } else if(hasUserRestriction(UserManager.DISALLOW_SMS)) {
+                            mComposeDisabledToast = Toast.makeText(this,
+                                    R.string.pref_title_sms_disabled, Toast.LENGTH_SHORT);//FIXME!!! Temporarily using the string "pref_title_sms_disabled"
+                        }
                     }
                     mComposeDisabledToast.show();
                 }
@@ -1129,6 +1153,29 @@ public class ConversationList extends ListActivity implements DraftCache.OnDraft
             }
         }
 
+    }
+
+    private boolean hasUserRestriction(String restrictionKey) {
+        UserManager userManager = (UserManager) getSystemService(Context.USER_SERVICE);
+        return userManager.hasUserRestriction(restrictionKey);
+    }
+
+    private boolean isDefaultSMSAppChanged() {
+        try {
+            SmsApplicationData oldSmsApplicationData = null;
+            ComponentName oldSmsComponent = SmsApplication.getDefaultSmsApplication(this, false);
+            if (oldSmsComponent != null) {
+                oldSmsApplicationData = SmsApplication.getSmsApplicationData(oldSmsComponent.getPackageName(), this);
+                if (!oldSmsApplicationData.mPackageName.equals("com.android.mms")) {
+                    return true;
+                }
+            } else {
+	            return false;
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return false;
     }
 
     private void log(String format, Object... args) {
