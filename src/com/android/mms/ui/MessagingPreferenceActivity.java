@@ -27,11 +27,13 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.SharedPreferences;
+import android.content.ComponentName;
 import android.media.Ringtone;
 import android.media.RingtoneManager;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Vibrator;
+import android.os.UserManager;
 import android.preference.CheckBoxPreference;
 import android.preference.ListPreference;
 import android.preference.Preference;
@@ -47,7 +49,6 @@ import android.provider.Settings;
 import android.telephony.SmsManager;
 import android.telephony.SubscriptionManager;
 import android.telephony.TelephonyManager;
-
 import android.text.TextUtils;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -58,12 +59,15 @@ import android.util.Log;
 
 import com.android.internal.telephony.IccCardConstants;
 import com.android.internal.telephony.TelephonyIntents;
-
 import com.android.mms.MmsApp;
 import com.android.mms.MmsConfig;
 import com.android.mms.R;
 import com.android.mms.transaction.TransactionService;
 import com.android.mms.util.Recycler;
+
+import com.android.internal.telephony.SmsApplication;
+import com.android.internal.telephony.SmsApplication.SmsApplicationData;
+
 import java.util.ArrayList;
 
 
@@ -182,6 +186,26 @@ public class MessagingPreferenceActivity extends PreferenceActivity
         updateSmscPref();
     }
 
+    private boolean isDefaultSMSAppChanged() {
+        try {
+	        SmsApplicationData oldSmsApplicationData = null;
+	        ComponentName oldSmsComponent = SmsApplication.getDefaultSmsApplication(this, false);
+	        Log.d(TAG, "oldSmsComponent = " + oldSmsComponent);
+	        if (oldSmsComponent != null) {
+	            oldSmsApplicationData =
+	                    SmsApplication.getSmsApplicationData(oldSmsComponent.getPackageName(), this);
+	            if (!oldSmsApplicationData.mPackageName.equals("com.android.mms")) {
+	                return true;
+	            }
+	        } else {
+	            return false;
+	        }
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+        return false;
+    }
+
     private void updateSmsEnabledState() {
         // Show the right pref (SMS Disabled or SMS Enabled)
         PreferenceScreen prefRoot = (PreferenceScreen)findPreference("pref_key_root");
@@ -194,6 +218,11 @@ public class MessagingPreferenceActivity extends PreferenceActivity
         }
 
         // Enable or Disable the settings as appropriate
+        if(isDefaultSMSAppChanged()) {
+            mSmsDisabledPref.setEnabled(true);
+        } else {
+            mSmsDisabledPref.setEnabled(false);
+        }
         mStoragePrefCategory.setEnabled(mIsSmsEnabled);
         mSmsPrefCategory.setEnabled(mIsSmsEnabled);
         mMmsPrefCategory.setEnabled(mIsSmsEnabled);
