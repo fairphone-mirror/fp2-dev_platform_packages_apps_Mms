@@ -48,6 +48,7 @@ import com.android.mms.MmsConfig;
 import com.android.mms.R;
 import com.android.mms.data.Contact;
 import com.android.mms.data.ContactList;
+import com.android.ex.chips.RecipientEntry;
 
 /**
  * Provide UI for editing the recipients of multi-media messages.
@@ -137,8 +138,32 @@ public class RecipientsEditor extends RecipientEditTextView {
 
     @Override
     public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-        super.onItemClick(parent, view, position, id);
-
+        if (position >= 0) {
+           final List<RecipientEntry> entries = getSelectedRecipients();
+           final List<String> numbers = new ArrayList<String>();
+           for(RecipientEntry temp : entries) {
+               if(temp != null && !temp.getDestination().trim().equals("")) {
+                   String c = MessageUtils.parseMmsAddress(temp.getDestination());
+                   if (c == null) {
+                        numbers.add(temp.getDestination());
+                   } else {
+                        numbers.add(c);
+                   }
+               }
+           }
+           String address = getAdapter().getItem(position).getDestination();
+           if (MessageUtils.parseMmsAddress(address) != null) {
+               address = MessageUtils.parseMmsAddress(address);
+           }
+           if (numbers.contains(address)) {
+               int end = getSelectionEnd();
+               int start = mTokenizer.findTokenStart(getText(), end);
+               Editable editable = getText();
+               editable.replace(start, end, "");
+               return;
+           }
+       }
+       super.onItemClick(parent, view, position, id);
         if (mOnSelectChipRunnable != null) {
             mOnSelectChipRunnable.run();
         }
