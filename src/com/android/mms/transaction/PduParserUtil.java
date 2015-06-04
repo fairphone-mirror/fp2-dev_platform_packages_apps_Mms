@@ -16,7 +16,9 @@
 
 package com.android.mms.transaction;
 
+import android.os.Bundle;
 import android.telephony.SmsManager;
+import android.util.Log;
 
 /**
  * Util methods for PduParser
@@ -29,9 +31,19 @@ public class PduParserUtil {
      * @return true if supported, false otherwise
      */
     public static boolean shouldParseContentDisposition() {
+        SmsManager smsManager = SmsManager.getDefault();
+        Bundle bundle = smsManager.getCarrierConfigValues();
+        if (bundle != null) {
+            return bundle.getBoolean(SmsManager.MMS_CONFIG_SUPPORT_MMS_CONTENT_DISPOSITION, true);
+        }
+        else {
+            return false;
+        }
+        /*
         return SmsManager
                 .getDefault()
                 .getCarrierConfigValues()
                 .getBoolean(SmsManager.MMS_CONFIG_SUPPORT_MMS_CONTENT_DISPOSITION, true);
+        */
     }
 }
