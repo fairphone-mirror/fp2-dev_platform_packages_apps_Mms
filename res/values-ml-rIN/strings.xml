@@ -355,4 +355,5 @@
     <string name="banner_sms_promo_title_initial" msgid="510014388581481569">"സന്ദേശമയയ്‌ക്കൽ നിങ്ങളുടെ SMS അപ്ലിക്കേഷനല്ല"</string>
     <string name="banner_sms_promo_title_application" msgid="8123569785369713254">"<xliff:g id="APPNAME">%s</xliff:g> ആണ് നിങ്ങളുടെ SMS അപ്ലിക്കേഷൻ"</string>
     <string name="banner_sms_promo_message" msgid="3536714414252763826">"നിങ്ങൾക്ക് ഇത് ക്രമീകരണങ്ങളിൽ മാറ്റാനാകും"</string>
+	<string name="requires_sms_permissions_message">ഉപകരണത്തിന്റെ ഉടമ ഈ അപ്ലിക്കേഷനെ അനുവദിക്കുന്നില്ല.</string>
 </resources>

@@ -357,4 +357,5 @@
     <string name="banner_sms_promo_title_initial" msgid="510014388581481569">"‏Messaging برنامه پیامک شما نیست"</string>
     <string name="banner_sms_promo_title_application" msgid="8123569785369713254">"<xliff:g id="APPNAME">%s</xliff:g> برنامه پیامک شما است"</string>
     <string name="banner_sms_promo_message" msgid="3536714414252763826">"می‌توانید این مورد را در تنظیمات تغییر دهید"</string>
+	<string name="requires_sms_permissions_message">مالک دستگاه این برنامه را مجاز نکرده است.</string>
 </resources>

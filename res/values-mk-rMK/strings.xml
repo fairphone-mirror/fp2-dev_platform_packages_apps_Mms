@@ -355,4 +355,5 @@
     <string name="banner_sms_promo_title_initial" msgid="510014388581481569">"„Пораки“ не е вашата апликацијата за СМС"</string>
     <string name="banner_sms_promo_title_application" msgid="8123569785369713254">"<xliff:g id="APPNAME">%s</xliff:g> е вашата апликација за СМС"</string>
     <string name="banner_sms_promo_message" msgid="3536714414252763826">"Ова можете да го промените во Подесувања"</string>
+	<string name="requires_sms_permissions_message">Оваа апликација не е дозволена од сопственикот на уредот.</string>
 </resources>

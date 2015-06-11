@@ -83,7 +83,6 @@ import com.android.mms.util.DraftCache;
 import com.android.mms.util.Recycler;
 import com.android.mms.widget.MmsWidgetProvider;
 import com.google.android.mms.pdu.PduHeaders;
-
 import com.android.internal.telephony.SmsApplication;
 import com.android.internal.telephony.SmsApplication.SmsApplicationData;
 
@@ -227,6 +226,22 @@ public class ConversationList extends ListActivity implements DraftCache.OnDraft
 
         mListAdapter.setOnContentChangedListener(mContentChangedListener);
         mComposeDisabledToast = null;
+    }
+
+    private void requireSmsPermission () {
+        AlertDialog mDialog = new AlertDialog.Builder(this)
+        .setIconAttribute(android.R.attr.alertDialogIcon)
+        .setCancelable(false)
+        .setMessage(R.string.requires_sms_permissions_message)
+        .setPositiveButton(android.R.string.ok,
+            new DialogInterface.OnClickListener() {
+                @Override
+                public void onClick(DialogInterface dialog, int whichButton) {
+                    finish();
+                }
+            }
+        ).create();
+        mDialog.show();
     }
 
     private void setupActionBar() {
@@ -395,6 +410,11 @@ public class ConversationList extends ListActivity implements DraftCache.OnDraft
     @Override
     protected void onStart() {
         super.onStart();
+        if(hasUserRestriction(UserManager.DISALLOW_SMS)) {
+            Log.d(TAG, "current user has no SMS permissions, finish.");
+            requireSmsPermission();
+            return;
+        }
 
         MessagingNotification.cancelNotification(getApplicationContext(),
                 SmsRejectedReceiver.SMS_REJECTED_NOTIFICATION_ID);
@@ -619,7 +639,7 @@ public class ConversationList extends ListActivity implements DraftCache.OnDraft
                                     R.string.compose_disabled_toast, Toast.LENGTH_SHORT);
                         } else if(hasUserRestriction(UserManager.DISALLOW_SMS)) {
                             mComposeDisabledToast = Toast.makeText(this,
-                                    R.string.pref_title_sms_disabled, Toast.LENGTH_SHORT);//FIXME!!! Temporarily using the string "pref_title_sms_disabled"
+                                    R.string.requires_sms_permissions_message, Toast.LENGTH_SHORT);
                         }
                     }
                     mComposeDisabledToast.show();

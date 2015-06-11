@@ -355,4 +355,5 @@
     <string name="banner_sms_promo_title_initial" msgid="510014388581481569">"Skilaboð er ekki SMS-forritið þitt"</string>
     <string name="banner_sms_promo_title_application" msgid="8123569785369713254">"<xliff:g id="APPNAME">%s</xliff:g> er SMS-forritið þitt"</string>
     <string name="banner_sms_promo_message" msgid="3536714414252763826">"Þú getur breytt þessu í stillingunum"</string>
+	<string name="requires_sms_permissions_message">Eigandi tækisins leyfir ekki þetta forrit.</string>
 </resources>

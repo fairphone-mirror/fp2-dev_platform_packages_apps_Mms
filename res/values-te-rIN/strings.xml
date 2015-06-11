@@ -355,4 +355,5 @@
     <string name="banner_sms_promo_title_initial" msgid="510014388581481569">"మెసేజింగ్ మీ SMS అనువర్తనం కాదు"</string>
     <string name="banner_sms_promo_title_application" msgid="8123569785369713254">"<xliff:g id="APPNAME">%s</xliff:g> అనేది మీ SMS అనువర్తనం"</string>
     <string name="banner_sms_promo_message" msgid="3536714414252763826">"మీరు దీన్ని సెట్టింగ్‌ల్లో మార్చవచ్చు"</string>
+	<string name="requires_sms_permissions_message">ఈ అనువర్తనాన్ని పరికరం యజమాని అనుమతించలేదు.</string>
 </resources>

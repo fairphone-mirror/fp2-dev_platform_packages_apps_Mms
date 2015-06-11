@@ -355,4 +355,5 @@
     <string name="banner_sms_promo_title_initial" msgid="510014388581481569">"« Messagerie » n\'est pas votre application par défaut pour les messages texte"</string>
     <string name="banner_sms_promo_title_application" msgid="8123569785369713254">"<xliff:g id="APPNAME">%s</xliff:g> est votre application de messagerie texte"</string>
     <string name="banner_sms_promo_message" msgid="3536714414252763826">"Vous pouvez modifier cet élément dans le menu Paramètres"</string>
+	<string name="requires_sms_permissions_message">"Cette application n'est pas autorisée par le propriétaire de l'appareil."</string>
 </resources>
