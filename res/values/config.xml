@@ -83,7 +83,7 @@
     <bool name="config_retry_always">false</bool>
     <bool name="config_classify_search">false</bool>
 
-    <bool name="config_sms_validity">true</bool>
+    <bool name="config_sms_validity">false</bool>
 
     <integer name="wap_push_address_index">1</integer>
 
