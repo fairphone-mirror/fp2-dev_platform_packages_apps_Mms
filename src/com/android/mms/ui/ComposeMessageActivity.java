@@ -3275,7 +3275,7 @@ public class ComposeMessageActivity extends Activity
     }
 
     private void updateMmsSizeIndicator() {
-        mAttachmentEditorHandler.post(mUpdateMmsSizeIndRunnable);
+        this.runOnUiThread(mUpdateMmsSizeIndRunnable);
     }
 
     private Runnable mUpdateMmsSizeIndRunnable = new Runnable() {
