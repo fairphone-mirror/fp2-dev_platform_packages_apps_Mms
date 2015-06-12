@@ -123,6 +123,7 @@ public class MessagingPreferenceActivity extends PreferenceActivity
     private CheckBoxPreference mVibratePref;
     private CheckBoxPreference mEnableNotificationsPref;
     private CheckBoxPreference mMmsAutoRetrievialPref;
+    private CheckBoxPreference mMmsAutoDeletePref;
     private RingtonePreference mRingtonePref;
     private ListPreference mSmsStorePref;
     private ListPreference mSmsStoreSim1Pref;
@@ -268,6 +269,7 @@ public class MessagingPreferenceActivity extends PreferenceActivity
         mClearHistoryPref = findPreference("pref_key_mms_clear_history");
         mEnableNotificationsPref = (CheckBoxPreference) findPreference(NOTIFICATION_ENABLED);
         mMmsAutoRetrievialPref = (CheckBoxPreference) findPreference(AUTO_RETRIEVAL);
+        mMmsAutoDeletePref = (CheckBoxPreference) findPreference(AUTO_DELETE);
         mVibratePref = (CheckBoxPreference) findPreference(NOTIFICATION_VIBRATE);
         Vibrator vibrator = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE);
         if (mVibratePref != null && (vibrator == null || !vibrator.hasVibrator())) {
@@ -673,6 +675,10 @@ public class MessagingPreferenceActivity extends PreferenceActivity
             if (mMmsAutoRetrievialPref.isChecked()) {
                 startMmsDownload();
             }
+        } else if (preference == mMmsAutoDeletePref) {
+            if (mMmsAutoDeletePref.isChecked()) {
+                startDeleteMessage();
+            }
         }
 
         return super.onPreferenceTreeClick(preferenceScreen, preference);
@@ -684,6 +690,11 @@ public class MessagingPreferenceActivity extends PreferenceActivity
     private void startMmsDownload() {
         startService(new Intent(TransactionService.ACTION_ENABLE_AUTO_RETRIEVE, null, this,
                 TransactionService.class));
+    }
+
+    private void startDeleteMessage() {
+        Recycler.getSmsRecycler().deleteOldMessages(this);
+        Recycler.getMmsRecycler().deleteOldMessages(this);
     }
 
     NumberPickerDialog.OnNumberSetListener mSmsLimitListener =
