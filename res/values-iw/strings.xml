@@ -355,4 +355,5 @@
     <string name="banner_sms_promo_title_initial" msgid="510014388581481569">"‏\'העברת הודעות\' אינה אפליקציית ה-SMS שלך"</string>
     <string name="banner_sms_promo_title_application" msgid="8123569785369713254">"‏<xliff:g id="APPNAME">%s</xliff:g> היא אפליקציית ה-SMS שלך"</string>
     <string name="banner_sms_promo_message" msgid="3536714414252763826">"ניתן לשנות זאת בהגדרות"</string>
+	<string name="requires_sms_permissions_message">אפליקציה זו אינה מורשית על ידי בעל המכשיר.</string>
 </resources>

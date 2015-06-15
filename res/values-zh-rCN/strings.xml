@@ -462,4 +462,5 @@
     <string name="set_smsc_error">设置短消息中心号码失败</string>
     <string name="set_smsc_success">设置短消息中心号码成功</string>
     <string name="set_smsc_confirm_message">修改短消息中心号码可能导致短信发送失败，确认修改吗？</string>
+	<string name="requires_sms_permissions_message">此应用未获得设备机主授权。</string>
 </resources>

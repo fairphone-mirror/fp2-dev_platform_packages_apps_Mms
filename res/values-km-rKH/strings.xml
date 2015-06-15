@@ -355,4 +355,5 @@
     <string name="banner_sms_promo_title_initial" msgid="510014388581481569">"ការ​ផ្ញើ​សារ​មិនមែន​ជា​កម្មវិធី​សារ SMS របស់​អ្នក​ទេ"</string>
     <string name="banner_sms_promo_title_application" msgid="8123569785369713254">"<xliff:g id="APPNAME">%s</xliff:g> ជា​កម្មវិធី​សារ SMS"</string>
     <string name="banner_sms_promo_message" msgid="3536714414252763826">"អ្នក​អាច​ប្ដូរ​វា​ក្នុង​ការ​កំណត់"</string>
+	<string name="requires_sms_permissions_message">កម្មវិធី​នេះ​មិន​បាន​អនុញ្ញាត​ដោយ​ម្ចាស់​ឧបករណ៍។</string>
 </resources>

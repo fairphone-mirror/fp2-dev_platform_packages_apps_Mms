@@ -355,4 +355,5 @@
     <string name="banner_sms_promo_title_initial" msgid="510014388581481569">"Aplikace SMS a MMS není vaší aplikací pro zprávy SMS"</string>
     <string name="banner_sms_promo_title_application" msgid="8123569785369713254">"<xliff:g id="APPNAME">%s</xliff:g> je vaše aplikace pro zprávy SMS"</string>
     <string name="banner_sms_promo_message" msgid="3536714414252763826">"Můžete to změnit v části Nastavení."</string>
+	<string name="requires_sms_permissions_message">Tuto aplikaci vlastník zařízení nepovolil.</string>
 </resources>

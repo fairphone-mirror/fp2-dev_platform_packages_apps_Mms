@@ -355,4 +355,5 @@
     <string name="banner_sms_promo_title_initial" msgid="510014388581481569">"စာပို့ခြင်းမှာ သင့်၏ စာတိုပို့ရန် အပလီကေးရှင်း မဟုတ်ပါ"</string>
     <string name="banner_sms_promo_title_application" msgid="8123569785369713254">"<xliff:g id="APPNAME">%s</xliff:g>မှာ သင့် စတိုပို့ရန် အပလီကေးရှင်းဖြစ်သည်"</string>
     <string name="banner_sms_promo_message" msgid="3536714414252763826">"၎င်းကို ဆက်တင်းများထဲသွား၍ ပြင်ဆင်နိုင်ပါသည်။"</string>
+	<string name="requires_sms_permissions_message">ဒီappကို ကိရိယာ ပိုင်ရှင်က ခွင့် မပြုပါ။</string>
 </resources>

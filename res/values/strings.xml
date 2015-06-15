@@ -921,4 +921,5 @@
     <string name="sim_capacity_title">SIM Capacity</string>
     <string name="sim_capacity_used">Used:  </string>
     <string name="sim_capacity">Capacity:  </string>
+	<string name="requires_sms_permissions_message">"This app isn't allowed by the device owner."</string>
 </resources>
