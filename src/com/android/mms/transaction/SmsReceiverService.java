@@ -251,6 +251,13 @@ public class SmsReceiverService extends Service {
         if (serviceState.getState() == ServiceState.STATE_IN_SERVICE &&
             subId == prefSubId) {
             sendFirstQueuedMessage();
+        } else if (!mSending) {
+            mToastHandler.post(new Runnable() {
+                public void run() {
+                    Toast.makeText(SmsReceiverService.this, getString(R.string.message_queued),
+                            Toast.LENGTH_SHORT).show();
+                }
+            });
         }
     }
 
@@ -363,12 +370,12 @@ public class SmsReceiverService extends Service {
             registerForServiceStateChanges();
             // We couldn't send the message, put in the queue to retry later.
             Sms.moveMessageToFolder(this, uri, Sms.MESSAGE_TYPE_QUEUED, error);
-            mToastHandler.post(new Runnable() {
+            /*mToastHandler.post(new Runnable() {
                 public void run() {
                     Toast.makeText(SmsReceiverService.this, getString(R.string.message_queued),
                             Toast.LENGTH_SHORT).show();
                 }
-            });
+            });*/
         } else if (resultCode == SmsManager.RESULT_ERROR_FDN_CHECK_FAILURE) {
             messageFailedToSend(uri, resultCode);
             mToastHandler.post(new Runnable() {
