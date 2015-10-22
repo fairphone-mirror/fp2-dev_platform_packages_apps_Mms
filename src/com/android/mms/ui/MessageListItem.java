@@ -334,7 +334,7 @@ public class MessageListItem extends LinearLayout implements
         if (!sameItem || haveLoadedPdu) {
             boolean isSelf = Sms.isOutgoingFolder(mMessageItem.mBoxId);
             String addr = isSelf ? null : mMessageItem.mAddress;
-            updateAvatarView(mMessageItem.mAddress, false);
+            updateAvatarView(addr, isSelf);
         }
 
         // Add SIM sms address above body.
