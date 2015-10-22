@@ -368,8 +368,8 @@
     <string name="pref_title_mms_read_reports">Read reports</string>
     <!-- Settings item for boolean option to enable/disable SMS delivery reports -->
     <string name="pref_title_sms_delivery_reports">Delivery reports</string>
-    <string name="pref_title_sms_delivery_reports_slot1">Sub1\'s delivery reports</string>
-    <string name="pref_title_sms_delivery_reports_slot2">Sub2\'s delivery reports</string>
+    <string name="pref_title_sms_delivery_reports_slot1">Delivery reports for SIM1</string>
+    <string name="pref_title_sms_delivery_reports_slot2">Delivery reports for SIM2</string>
     <!-- Settings item for boolean option to enable/disable auto-deletion of messages -->
     <string name="pref_title_auto_delete">Delete old messages</string>
     <!-- Settings item for integer option to set SMS delete limit -->
