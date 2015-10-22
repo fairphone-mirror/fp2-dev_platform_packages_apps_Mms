@@ -330,8 +330,13 @@ public class MessagingPreferenceActivity extends PreferenceActivity
                 getPreferenceScreen().removePreference(mSmsPrefCategory);
             }
         } else {
+                if (TelephonyManager.getDefault().isMultiSimEnabled()) {
+                   mSmsPrefCategory.removePreference(mSmsDeliveryReportPref);
+                }
+                 else {
                 mSmsPrefCategory.removePreference(mSmsDeliveryReportPrefPhone1);
                 mSmsPrefCategory.removePreference(mSmsDeliveryReportPrefPhone2);
+                }
         }
 
         setMmsRelatedPref();

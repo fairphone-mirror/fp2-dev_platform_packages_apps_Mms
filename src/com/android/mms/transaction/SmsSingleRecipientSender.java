@@ -51,7 +51,7 @@ public class SmsSingleRecipientSender extends SmsMessageSender {
         ArrayList<String> messages = null;
         if ((MmsConfig.getEmailGateway() != null) &&
                 (Mms.isEmailAddress(mDest) || MessageUtils.isAlias(mDest))) {
-            String msgText;
+                    String msgText;
             msgText = mDest + " " + mMessageText;
             mDest = MmsConfig.getEmailGateway();
             messages = smsManager.divideMessage(msgText);
@@ -106,7 +106,7 @@ public class SmsSingleRecipientSender extends SmsMessageSender {
 
             int requestCode = 0;
             if (i == messageCount -1) {
-                // Changing the requestCode so that a different pending intent
+             // Changing the requestCode so that a different pending intent
                 // is created for the last fragment with
                 // EXTRA_MESSAGE_SENT_SEND_NEXT set to true.
                 requestCode = 1;
@@ -159,8 +159,9 @@ public class SmsSingleRecipientSender extends SmsMessageSender {
         }
         return (validityPeriod == null) ? -1 : Integer.parseInt(validityPeriod);
     }
-
     private void log(String msg) {
         Log.d(LogTag.TAG, "[SmsSingleRecipientSender] " + msg);
     }
 }
+
+

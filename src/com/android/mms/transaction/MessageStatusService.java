@@ -45,15 +45,16 @@ public class MessageStatusService extends IntentService {
     public MessageStatusService() {
         // Class name will be the thread name.
         super(MessageStatusService.class.getName());
-
+          Log.wtf(LOG_TAG, "StatusService Constructor");
         // Intent should be redelivered if the process gets killed before completing the job.
         setIntentRedelivery(true);
     }
 
     @Override
     protected void onHandleIntent(Intent intent) {
+Log.wtf(LOG_TAG, "MessageStatusService onHandleIntent");
         if (!MmsConfig.isSmsEnabled(getApplicationContext())) {
-            Log.d(LOG_TAG, "MessageStatusService: is not the default sms app");
+            Log.wtf(LOG_TAG, "MessageStatusService: is not the default sms app");
             return;
         }
         // This method is called on a worker thread.
@@ -64,6 +65,7 @@ public class MessageStatusService extends IntentService {
 
         SmsMessage message = updateMessageStatus(this, messageUri, pdu, format);
 
+Log.wtf(LOG_TAG, "MessageStatusService message is null = "+ (message == null ));
         // Called on a background thread, so it's OK to block.
         if (message != null && message.getStatus() < Sms.STATUS_PENDING) {
             MessagingNotification.blockingUpdateNewMessageIndicator(this,
@@ -75,6 +77,7 @@ public class MessageStatusService extends IntentService {
             String format) {
         SmsMessage message = SmsMessage.createFromPdu(pdu, format);
         if (message == null) {
+Log.wtf(LOG_TAG, "MessageStatusService create from PDU is null");
             return null;
         }
         // Create a "status/#" URL and use it to update the
@@ -83,6 +86,7 @@ public class MessageStatusService extends IntentService {
                             messageUri, ID_PROJECTION, null, null, null);
 
         try {
+Log.wtf(LOG_TAG, "gonna read cursor");
             if (cursor.moveToFirst()) {
                 int messageId = cursor.getInt(0);
 
@@ -91,6 +95,7 @@ public class MessageStatusService extends IntentService {
                 boolean isStatusReport = message.isStatusReportMessage();
                 ContentValues contentValues = new ContentValues(2);
 
+             Log.wtf(LOG_TAG, "MessageStatusService updateMessageStatus: msgUrl=" + messageUri + ", status=" + status + ", isStatusReport=" + isStatusReport);
                 if (Log.isLoggable(LogTag.TAG, Log.DEBUG)) {
                     log("updateMessageStatus: msgUrl=" + messageUri + ", status=" + status +
                             ", isStatusReport=" + isStatusReport);
@@ -101,6 +106,7 @@ public class MessageStatusService extends IntentService {
                 SqliteWrapper.update(context, context.getContentResolver(),
                                     updateUri, contentValues, null, null);
             } else {
+Log.wtf(LOG_TAG, "MessageStatusService cant find message for status update");
                 error("Can't find message for status update: " + messageUri);
             }
         } finally {
